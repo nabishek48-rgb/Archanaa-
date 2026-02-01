@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Archanaa 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: black;
+    font-family: Arial, sans-serif;
+}
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.text-box {
+    position: absolute;
+    bottom: 18%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    padding: 0 20px;
+    text-shadow: 2px 2px 8px black;
+}
+.fade {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<video autoplay muted loop playsinline>
+<source src="proposal.mp4" type="video/mp4">
+</video>
+<div class="text-box" id="text"></div>
+</div>
+<script>
+const lines = [
+    "Hey Archanaa 😌💜",
+    "From the moment you came into my life,",
+    "everything started feeling special.",
+    "Your smile is my favorite peace.",
+    "I do not want just today…",
+    "I want every tomorrow with you.",
+    "Will you be my girlfriend? 💍💜",
+    "— Yours, Abishek ❤️"
+];
+let index = 0;
+const textBox = document.getElementById("text");
+function showText() {
+    if (index < lines.length) {
+        textBox.innerHTML = `<div class="fade">${lines[index]}</div>`;
+        index++;
+        setTimeout(showText, 3000);
+    }
+}
+setTimeout(showText, 2000);
+</script>
+</body>
+</html>
